@@ -21,11 +21,11 @@ public class WeaponDataSO : ScriptableObject
     public int Id => id;
     public string DisplayName => displayName;
     public Sprite Icon => icon;
-    public float BaseAttack => baseAttack;
-    public float AttackSpeed => attackSpeed;
-    public float AttackRange => attackRange;
-    public int ProjectileCount => projectileCount;
-    public float SpreadAngle => spreadAngle;
+    public float BaseAttack => baseAttack; // 공격력
+    public float AttackSpeed => attackSpeed; // 공속(연사속도)
+    public float AttackRange => attackRange; // 사거리
+    public int ProjectileCount => projectileCount; // 다발 수
+    public float SpreadAngle => spreadAngle; // 각도(다발일 때)
     public Projectile ProjectilePrefab => projectilePrefab;
 
     private void OnValidate()

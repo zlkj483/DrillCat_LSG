@@ -29,20 +29,26 @@ public class Projectile : MonoBehaviour
 
     private void Update()
     {
+        if (_released) return;
+
         transform.position += (Vector3)(_dir * speed * Time.deltaTime);
 
         _timer += Time.deltaTime;
-        if (_timer >= lifeTime) Release();
+
+        if (_timer >= lifeTime)
+            Release();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        Debug.Log("공격 적중");
         if (_released) return;
 
-        if (other.TryGetComponent(out Enemy enemy))
+        if (other.TryGetComponent(out IDamageable target))
         {
-            enemy.TakeDamage(_damage); // Unit의 데미지 함수명에 맞춰 수정
-            Release();                 // 관통형이면 여기서 반환하지 않음
+            target.TakeDamage(_damage);
+            Debug.Log($"TakeDamage{_damage}");
+            Release();
         }
     }
 
@@ -52,6 +58,10 @@ public class Projectile : MonoBehaviour
         _released = true;
 
         if (_pool != null) _pool.Release(this);
-        else Destroy(gameObject); // 풀 없이 단독 배치된 경우 안전장치
+        else
+        {
+            Destroy(gameObject);
+            Debug.Log("단독배치 화살 파괴 풀링 실패");
+        }// 풀 없이 단독 배치된 경우 안전장치
     }
 }
