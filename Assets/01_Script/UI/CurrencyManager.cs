@@ -6,9 +6,11 @@ public class CurrencyManager : MonoBehaviour
 
     [SerializeField] private int startGold = 0;
     [SerializeField] private int startExp = 0;
+    [SerializeField] private int currentGold;
+    [SerializeField] private int currentExp;
 
-    public int Gold { get; private set; }
-    public int Exp { get; private set; }
+    public int Gold => currentGold;
+    public int Exp => currentExp;
 
     private void Awake()
     {
@@ -18,8 +20,8 @@ public class CurrencyManager : MonoBehaviour
             return;
         }
         Instance = this;
-        Gold = startGold;
-        Exp = startExp;
+        currentGold = startGold;
+        currentExp = startExp;
     }
 
     private void OnEnable()
@@ -54,24 +56,24 @@ public class CurrencyManager : MonoBehaviour
     public void AddGold(int amount)
     {
         if (amount <= 0) return;
-        Gold += amount;
+        currentGold += amount;
         PublishGold();
     }
 
     public void AddExp(int  amount)
     {
         if(amount <= 0) return;
-        Exp += amount;
+        currentExp += amount;
         PublishExp();
     }
 
-    public bool CanAfford(int cost) => Gold >= cost;
+    public bool CanAfford(int cost) => currentGold >= cost;
 
     // 충분하면 차감하고 true, 부족하면 아무 일 없이 false
     public bool TrySpend(int cost)
     {
-        if (cost < 0 || Gold < cost) return false;
-        Gold -= cost;
+        if (cost < 0 || currentGold < cost) return false;
+        currentGold -= cost;
         PublishGold();
         return true;
     }

@@ -19,5 +19,7 @@ MonoBehaviour:
   attackSpeed: 1
   attackRange: 3
   projectileCount: 1
+  grade: 1
+  nextWeapon: {fileID: 11400000, guid: 4dfab55e9986a49448c3c12033658682, type: 2}
   spreadAngle: 10
   projectilePrefab: {fileID: 1432371414734307617, guid: fb3611c77d538734b8b57e4efaed7293, type: 3}

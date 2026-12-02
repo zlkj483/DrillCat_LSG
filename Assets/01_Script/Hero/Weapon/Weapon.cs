@@ -4,45 +4,35 @@ public class Weapon : MonoBehaviour
 {
     [SerializeField] private WeaponDataSO data;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private float attackLevel = 0f;
-    [SerializeField] private float speedLevel = 0f;
 
     //private float _atkMultiplier = 1f;
     private float _lastFireTime;
     private int arrowCount;
     private float arrowSpread;
 
+
     public float AttackRange => data != null ? data.AttackRange : 0f;
 
-    // 최종 데미지 계산식: 무기 공격력 × 배율 (계산은 여기 한 곳)
-    public float Damage => data != null ? (data.BaseAttack * (1 + attackLevel / 5)) : 0f;
+    public WeaponDataSO Data => data;
 
-    private void Awake()
-    {
-        arrowCount = data.ProjectileCount;
-        arrowSpread = data.SpreadAngle;
-    }
+    // 최종 데미지 계산식: 무기 공격력 × 배율 (계산은 여기 한 곳)
+    public float Damage => data != null ? data.BaseAttack * (1 + AtkLv / 5f) : 0f;
+    private int AtkLv => UpgradeSystem.Instance != null ? UpgradeSystem.Instance.AttackLevel : 0;
+    private int SpdLv => UpgradeSystem.Instance != null ? UpgradeSystem.Instance.SpeedLevel : 0;
+
 
     private void Start()
     {
-        Equip(data);
-    }
-
-    private void OnEnable()
-    {
-        EventBus.Subscribe<AttackLevelUpEvent>(AttackLevelUp);
-        EventBus.Subscribe<SpeedLevelUpEvent>(SpeedLevelUp);
-    }
-    private void OnDisable()
-    {
-        EventBus.Unsubscribe<AttackLevelUpEvent>(AttackLevelUp);
-        EventBus.Unsubscribe<SpeedLevelUpEvent>(SpeedLevelUp);
+        if (data != null) Equip(data);
     }
 
     public void Equip(WeaponDataSO newData)
     {
+        if (newData == null) return;
         data = newData;
         _lastFireTime = Time.time;
+        arrowCount = data.ProjectileCount;
+        arrowSpread = data.SpreadAngle;
         if (data.ProjectilePrefab != null)
             ProjectilePool.Instance.Prewarm(data.ProjectilePrefab, 20);
     }
@@ -56,14 +46,13 @@ public class Weapon : MonoBehaviour
         if (ProjectilePool.Instance == null) return false;
 
         AimAt(target.position);
-        float finalSpeed = data.AttackSpeed * (1 +speedLevel / 5); // 최종 공속
-
+        float finalSpeed = data.AttackSpeed * (1 + SpdLv / 5f);
         float interval = 1f / Mathf.Max(0.001f, finalSpeed);
         if (Time.time < _lastFireTime + interval) return false;
 
         _lastFireTime = Time.time;
         Fire(target.position);
-        Debug.Log("발사완료");
+        //Debug.Log("발사완료");
         return true;
     }
 
@@ -100,14 +89,5 @@ public class Weapon : MonoBehaviour
 
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
-    }
-
-    private void AttackLevelUp(AttackLevelUpEvent e)
-    {
-        attackLevel++;
-    }
-    private void SpeedLevelUp(SpeedLevelUpEvent e)
-    {
-        speedLevel++;
-    }
+    } 
 }

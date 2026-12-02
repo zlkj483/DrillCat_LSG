@@ -14,6 +14,8 @@ public class Hero : MonoBehaviour
     private float _nextSearchTime;
     private const float SearchInterval = 0.2f;
 
+    public Weapon Weapon => weapon;
+
     private void Update()
     {
         if (weapon == null) return;

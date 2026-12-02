@@ -13,6 +13,8 @@ public class WeaponDataSO : ScriptableObject
     [SerializeField] private float attackSpeed = 1f;    // 공속
     [SerializeField] private float attackRange = 3f;    // 사거리
     [SerializeField] private int projectileCount = 1;   // 발사 수
+    [SerializeField] private int grade;
+    [SerializeField] private WeaponDataSO nextWeapon;
 
     [Header("연출")]
     [SerializeField] private float spreadAngle = 10f;   // 다발일 때 탄 사이 각도
@@ -27,6 +29,8 @@ public class WeaponDataSO : ScriptableObject
     public int ProjectileCount => projectileCount; // 다발 수
     public float SpreadAngle => spreadAngle; // 각도(다발일 때)
     public Projectile ProjectilePrefab => projectilePrefab;
+    public int Grade => grade;
+    public WeaponDataSO NextWeapon => nextWeapon;
 
     private void OnValidate()
     {
