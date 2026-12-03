@@ -27,6 +27,7 @@ public class HeroRoster : MonoBehaviour
 
     public int HeroCount => _heroes.Count;
     public int MergeCount => mergeCount;
+    public bool IsFull => maxHeroes > 0 && _heroes.Count >= maxHeroes;
     public int SummonCost
     {
         get
@@ -100,6 +101,8 @@ public class HeroRoster : MonoBehaviour
     // ── 합성: 같은 무기 영웅 N명 제거 → 다음 단계 영웅 1명 생성 ──
     private void OnMergeRequested(MergeHeroRequestedEvent e)
     {
+        Debug.Log($"[Merge] data={(e.Data != null ? e.Data.name : "null")}, " +
+          $"count={GetCount(e.Data)}, next={(e.Data?.NextWeapon != null ? e.Data.NextWeapon.name : "null")}");
         var data = e.Data;
         if (!CanMerge(data)) return;
 

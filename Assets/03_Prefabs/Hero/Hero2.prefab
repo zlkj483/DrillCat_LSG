@@ -221,7 +221,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hero
   moveSpeed: 3
   detectRange: 15
-  weapon: {fileID: 3623697727324015451}
+  weapon: {fileID: 0}
   spriteRenderer: {fileID: 132437996782864800}
 --- !u!1 &6114798183671613560
 GameObject:
@@ -270,8 +270,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   data: {fileID: 11400000, guid: a4ac418c2cce3554f8fee2303e0ffd15, type: 2}
   firePoint: {fileID: 0}
-  attackLevel: 0
-  speedLevel: 0
 --- !u!1 &7468055223203332876
 GameObject:
   m_ObjectHideFlags: 0

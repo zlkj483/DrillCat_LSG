@@ -41,7 +41,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("공격 적중");
+        //Debug.Log("공격 적중");
         if (_released) return;
 
         if (other.TryGetComponent(out IDamageable target))
