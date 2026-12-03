@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aad308931b540124b9f6cf13f0ee2483, type: 3}
+  m_Name: TripleShot
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
+  id: 103
+  displayName: Triple
+  icon: {fileID: -7914336775405316606, guid: 5c3273c45e4a6704aa91bad766ba202d, type: 3}
+  baseAttack: 1
+  attackSpeed: 1
+  attackRange: 3
+  projectileCount: 3
+  grade: 3
+  nextWeapon: {fileID: 0}
+  spreadAngle: 10
+  projectilePrefab: {fileID: 1432371414734307617, guid: fb3611c77d538734b8b57e4efaed7293, type: 3}

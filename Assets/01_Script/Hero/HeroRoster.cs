@@ -10,8 +10,9 @@ public class HeroRoster : MonoBehaviour
 
     [Header("Spawn")]
     [SerializeField] private Hero heroPrefab;          // Hero + 자식 Weapon이 있는 프리팹 (무기 데이터는 비워둠)
-    [SerializeField] private Transform spawnCenter;
-    [SerializeField] private float spawnRadius = 2f;
+    [SerializeField] private Transform spawnCenter;    // 카메라가 없을 때만 쓰는 대체 기준점
+    [SerializeField] private float spawnRadius = 2f;   // 카메라 중심에서 이 반경 안에 소환
+    [SerializeField] private float minSpawnGap = 0.8f; // 기존 영웅과 최소 간격 (겹침 방지)
 
     [Header("Rules")]
     [SerializeField] private WeaponDataSO startingWeapon;   // 1단계 무기
@@ -62,7 +63,7 @@ public class HeroRoster : MonoBehaviour
     private void Start()
     {
         // 기본으로 주어지는 영웅 1명
-        Spawn(startingWeapon, RandomSpawnPos());
+        Spawn(startingWeapon, FindSpawnPos());
         Publish();
     }
 
@@ -71,7 +72,7 @@ public class HeroRoster : MonoBehaviour
         if (Instance == this) Instance = null;
     }
 
-    // ── 조회 (UI용) ─────────────────────────────────────────
+    // ── 조회 (UI/카메라용) ──────────────────────────────────
     public int GetCount(WeaponDataSO data)
     {
         int count = 0;
@@ -86,6 +87,40 @@ public class HeroRoster : MonoBehaviour
     public bool CanMerge(WeaponDataSO data) =>
         data != null && data.NextWeapon != null && GetCount(data) >= mergeCount;
 
+    // 합성 가능한 무기 중 가장 낮은 등급을 반환 (없으면 null)
+    public WeaponDataSO FindMergeable()
+    {
+        WeaponDataSO best = null;
+        for (int i = 0; i < _heroes.Count; i++)
+        {
+            var h = _heroes[i];
+            if (h == null || h.Weapon == null) continue;
+
+            var data = h.Weapon.Data;
+            if (!CanMerge(data)) continue;
+            if (best == null || data.Grade < best.Grade) best = data;
+        }
+        return best;
+    }
+
+    // 모든 영웅의 평균 위치 (영웅이 없으면 false). 특정 영웅을 저장하지 않으므로 합성으로 사라져도 안전
+    public bool TryGetCentroid(out Vector2 center)
+    {
+        Vector2 sum = Vector2.zero;
+        int count = 0;
+
+        for (int i = 0; i < _heroes.Count; i++)
+        {
+            var h = _heroes[i];
+            if (h == null) continue;
+            sum += (Vector2)h.transform.position;
+            count++;
+        }
+
+        center = count > 0 ? sum / count : Vector2.zero;
+        return count > 0;
+    }
+
     // ── 소환 ────────────────────────────────────────────────
     private void OnSummonRequested(SummonHeroRequestedEvent e)
     {
@@ -94,15 +129,14 @@ public class HeroRoster : MonoBehaviour
         if (!CurrencyManager.Instance.TrySpend(SummonCost)) return;   // 골드 부족
 
         _summonCount++;
-        Spawn(startingWeapon, RandomSpawnPos());
+        Spawn(startingWeapon, FindSpawnPos());
         Publish();
     }
 
     // ── 합성: 같은 무기 영웅 N명 제거 → 다음 단계 영웅 1명 생성 ──
+    // 제거와 생성이 한 메서드 안에서 끝나므로 목록이 비어 보이는 순간이 없음
     private void OnMergeRequested(MergeHeroRequestedEvent e)
     {
-        Debug.Log($"[Merge] data={(e.Data != null ? e.Data.name : "null")}, " +
-          $"count={GetCount(e.Data)}, next={(e.Data?.NextWeapon != null ? e.Data.NextWeapon.name : "null")}");
         var data = e.Data;
         if (!CanMerge(data)) return;
 
@@ -134,10 +168,36 @@ public class HeroRoster : MonoBehaviour
         _heroes.Add(hero);
     }
 
-    private Vector2 RandomSpawnPos()
+    // 카메라 중심 주변에서 기존 영웅과 겹치지 않는 위치를 찾음 (최대 10회 시도)
+    private Vector2 FindSpawnPos()
     {
-        Vector2 center = spawnCenter != null ? (Vector2)spawnCenter.position : (Vector2)transform.position;
+        Vector2 center = GetBasePos();
+
+        for (int attempt = 0; attempt < 10; attempt++)
+        {
+            Vector2 candidate = center + Random.insideUnitCircle * spawnRadius;
+            if (IsFarFromHeroes(candidate)) return candidate;
+        }
         return center + Random.insideUnitCircle * spawnRadius;
+    }
+
+    private Vector2 GetBasePos()
+    {
+        Camera cam = Camera.main;
+        if (cam != null) return cam.transform.position;   // 2D 직교 카메라는 xy가 화면 중심
+        return spawnCenter != null ? (Vector2)spawnCenter.position : (Vector2)transform.position;
+    }
+
+    private bool IsFarFromHeroes(Vector2 pos)
+    {
+        float sqrGap = minSpawnGap * minSpawnGap;
+        for (int i = 0; i < _heroes.Count; i++)
+        {
+            var h = _heroes[i];
+            if (h == null) continue;
+            if (((Vector2)h.transform.position - pos).sqrMagnitude < sqrGap) return false;
+        }
+        return true;
     }
 
     private void Publish() => EventBus.Publish(new HeroRosterChangedEvent());

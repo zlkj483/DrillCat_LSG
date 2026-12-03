@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDataSO
   id: 1002
   displayName: Mushroom
-  baseHp: 5
+  baseHp: 15
   defense: 0
   rewardGold: 15
   rewardExp: 2

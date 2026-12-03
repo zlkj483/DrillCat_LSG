@@ -15,11 +15,11 @@ MonoBehaviour:
   id: 102
   displayName: Double
   icon: {fileID: -7914336775405316606, guid: 5c3273c45e4a6704aa91bad766ba202d, type: 3}
-  baseAttack: 10
+  baseAttack: 1
   attackSpeed: 1
   attackRange: 3
   projectileCount: 2
   grade: 2
-  nextWeapon: {fileID: 0}
+  nextWeapon: {fileID: 11400000, guid: debd399c94bc895458e6da6ab763bad6, type: 2}
   spreadAngle: 10
   projectilePrefab: {fileID: 1432371414734307617, guid: fb3611c77d538734b8b57e4efaed7293, type: 3}

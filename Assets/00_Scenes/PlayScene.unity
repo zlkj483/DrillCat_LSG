@@ -397,7 +397,7 @@ GameObject:
   - component: {fileID: 93605174}
   - component: {fileID: 93605173}
   m_Layer: 5
-  m_Name: Weapon Upgrade
+  m_Name: Merge(Text)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -442,7 +442,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Summon
+  m_text: Merge
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -853,6 +853,7 @@ GameObject:
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
   - component: {fileID: 519420030}
+  - component: {fileID: 519420033}
   m_Layer: 0
   m_Name: Camera
   m_TagString: MainCamera
@@ -946,6 +947,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &519420033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 519420028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bb480cfc65fbd54ca97c489d8ef223e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeroCameraFollow
+  smoothTime: 0.3
+  useBounds: 0
+  minBounds: {x: -10, y: -10}
+  maxBounds: {x: 10, y: 10}
 --- !u!1 &527767824
 GameObject:
   m_ObjectHideFlags: 0
@@ -1141,7 +1158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.97
+      value: 16.25
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1732,11 +1749,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.17
+      value: 9.78
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.02
+      value: 3.11
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1930,7 +1947,7 @@ GameObject:
   - component: {fileID: 973805108}
   - component: {fileID: 973805107}
   m_Layer: 5
-  m_Name: Upgrade
+  m_Name: Merge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2198,10 +2215,7 @@ MonoBehaviour:
   summonButton: {fileID: 993920627}
   summonCostText: {fileID: 1460113707}
   heroCountText: {fileID: 0}
-  mergeEntries:
-  - weapon: {fileID: 11400000, guid: a4ac418c2cce3554f8fee2303e0ffd15, type: 2}
-    button: {fileID: 973805107}
-    countText: {fileID: 0}
+  mergeButton: {fileID: 973805107}
 --- !u!4 &1054137277
 Transform:
   m_ObjectHideFlags: 0
@@ -2634,11 +2648,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.59
+      value: 13.31
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.77
+      value: -3.08
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3139,11 +3153,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 8.08
+      value: 13.75
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.32
+      value: 5.63
       objectReference: {fileID: 0}
     - target: {fileID: 7421820724186921447, guid: c7d1d23ca3028a4408d97c518f9ffe4d, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3356,6 +3370,7 @@ MonoBehaviour:
   heroPrefab: {fileID: 7372921990303828464, guid: 69515d8198b7d6248a822befe85a9687, type: 3}
   spawnCenter: {fileID: 0}
   spawnRadius: 2
+  minSpawnGap: 0.8
   startingWeapon: {fileID: 11400000, guid: a4ac418c2cce3554f8fee2303e0ffd15, type: 2}
   mergeCount: 2
   maxHeroes: 10
