@@ -16,9 +16,11 @@ public class Weapon : MonoBehaviour
     public WeaponDataSO Data => data;
 
     // 최종 데미지 계산식: 무기 공격력 × 배율 (계산은 여기 한 곳)
-    public float Damage => data != null ? data.BaseAttack * (1 + AtkLv / 5f) : 0f;
-    private int AtkLv => UpgradeSystem.Instance != null ? UpgradeSystem.Instance.AttackLevel : 0;
+    public float Damage => data != null
+        ? data.BaseAttack * (1 + AtkLv / 5f) * PermMult
+        : 0f; private int AtkLv => UpgradeSystem.Instance != null ? UpgradeSystem.Instance.AttackLevel : 0;
     private int SpdLv => UpgradeSystem.Instance != null ? UpgradeSystem.Instance.SpeedLevel : 0;
+    private float PermMult => UpgradeSystem.Instance != null ? UpgradeSystem.Instance.PermanentAttackMultiplier : 1f; // 영구 공격력(배율로 계산)
 
 
     private void Start()

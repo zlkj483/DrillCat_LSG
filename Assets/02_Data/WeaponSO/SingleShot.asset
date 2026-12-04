@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SingleShot
   m_EditorClassIdentifier: Assembly-CSharp::WeaponDataSO
   id: 101
-  displayName: "\uB2E8\uBC1C"
+  displayName: Single
   icon: {fileID: -7914336775405316606, guid: 5c3273c45e4a6704aa91bad766ba202d, type: 3}
   baseAttack: 1
   attackSpeed: 1

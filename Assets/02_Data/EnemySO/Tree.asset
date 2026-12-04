@@ -17,4 +17,4 @@ MonoBehaviour:
   baseHp: 7
   defense: 0
   rewardGold: 10
-  rewardExp: 1
+  rewardExp: 100

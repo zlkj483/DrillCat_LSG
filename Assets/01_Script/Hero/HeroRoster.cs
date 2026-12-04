@@ -52,12 +52,14 @@ public class HeroRoster : MonoBehaviour
     {
         EventBus.Subscribe<SummonHeroRequestedEvent>(OnSummonRequested);
         EventBus.Subscribe<MergeHeroRequestedEvent>(OnMergeRequested);
+        EventBus.Subscribe<RebirthPerformedEvent>(OnRebirth);
     }
 
     private void OnDisable()
     {
         EventBus.Unsubscribe<SummonHeroRequestedEvent>(OnSummonRequested);
         EventBus.Unsubscribe<MergeHeroRequestedEvent>(OnMergeRequested);
+        EventBus.Unsubscribe<RebirthPerformedEvent>(OnRebirth);
     }
 
     private void Start()
@@ -201,4 +203,15 @@ public class HeroRoster : MonoBehaviour
     }
 
     private void Publish() => EventBus.Publish(new HeroRosterChangedEvent());
+
+    private void OnRebirth(RebirthPerformedEvent e)
+    {
+        for (int i = 0; i < _heroes.Count; i++)
+            if (_heroes[i] != null) Destroy(_heroes[i].gameObject);
+        _heroes.Clear();
+        _summonCount = 0;   // 소환 비용도 초기화
+
+        Spawn(startingWeapon, FindSpawnPos());
+        Publish();
+    }
 }

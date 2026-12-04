@@ -6,11 +6,10 @@ public class CurrencyManager : MonoBehaviour
 
     [SerializeField] private int startGold = 0;
     [SerializeField] private int startExp = 0;
-    [SerializeField] private int currentGold;
-    [SerializeField] private int currentExp;
 
-    public int Gold => currentGold;
-    public int Exp => currentExp;
+    public int Gold { get; private set; }
+    public int Exp { get; private set; }
+    public int RebirthPoints { get; private set; }   // 환생 재화 (환생해도 유지)
 
     private void Awake()
     {
@@ -20,8 +19,8 @@ public class CurrencyManager : MonoBehaviour
             return;
         }
         Instance = this;
-        currentGold = startGold;
-        currentExp = startExp;
+        Gold = startGold;
+        Exp = startExp;
     }
 
     private void OnEnable()
@@ -36,8 +35,9 @@ public class CurrencyManager : MonoBehaviour
 
     private void Start()
     {
-        PublishGold(); // UI가 구독을 마친 뒤 초기 골드 표시
-        PublishExp(); // 경험치도 같이
+        PublishGold();          // UI가 구독을 마친 뒤 초기 값 표시
+        PublishExp();
+        PublishRebirthPoints();
     }
 
     private void OnDestroy()
@@ -56,34 +56,53 @@ public class CurrencyManager : MonoBehaviour
     public void AddGold(int amount)
     {
         if (amount <= 0) return;
-        currentGold += amount;
+        Gold += amount;
         PublishGold();
     }
 
-    public void AddExp(int  amount)
+    public void AddExp(int amount)
     {
-        if(amount <= 0) return;
-        currentExp += amount;
+        if (amount <= 0) return;
+        Exp += amount;
         PublishExp();
     }
 
-    public bool CanAfford(int cost) => currentGold >= cost;
+    public void AddRebirthPoints(int amount)
+    {
+        if (amount <= 0) return;
+        RebirthPoints += amount;
+        PublishRebirthPoints();
+    }
+
+    // 환생 시 이번 회차의 골드/경험치만 초기화 (환생 재화는 유지)
+    public void ResetRunCurrencies()
+    {
+        Gold = startGold;
+        Exp = startExp;
+        PublishGold();
+        PublishExp();
+    }
+
+    public bool CanAfford(int cost) => Gold >= cost;
 
     // 충분하면 차감하고 true, 부족하면 아무 일 없이 false
     public bool TrySpend(int cost)
     {
-        if (cost < 0 || currentGold < cost) return false;
-        currentGold -= cost;
+        if (cost < 0 || Gold < cost) return false;
+        Gold -= cost;
         PublishGold();
         return true;
     }
 
-    private void PublishGold()
+    public bool TrySpendRebirthPoints(int cost)
     {
-        EventBus.Publish(new GoldChangedEvent(Gold));
+        if (cost < 0 || RebirthPoints < cost) return false;
+        RebirthPoints -= cost;
+        PublishRebirthPoints();
+        return true;
     }
-    private void PublishExp()
-    {
-        EventBus.Publish(new ExpChangedEvent(Exp));
-    }
+
+    private void PublishGold() => EventBus.Publish(new GoldChangedEvent(Gold));
+    private void PublishExp() => EventBus.Publish(new ExpChangedEvent(Exp));
+    private void PublishRebirthPoints() => EventBus.Publish(new RebirthPointsChangedEvent(RebirthPoints));
 }
