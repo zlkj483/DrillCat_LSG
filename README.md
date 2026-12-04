@@ -221,20 +221,6 @@ Hero (Hero 스크립트)
 - `Enemy` 스크립트와 `Collider2D`가 **같은 오브젝트**에 있어야 합니다.
 - `Enemy`의 `Data`에 `EnemyDataSO` 연결 (비어 있으면 HP 0으로 간주되어 타겟에서 제외됨)
 
-## 트러블슈팅
-
-| 증상 | 원인 / 해결 |
-|---|---|
-| `OnTriggerEnter2D`가 호출되지 않음 | 3D `Box Collider` 사용 여부 확인(반드시 `Collider2D`), 화살의 `Rigidbody2D` 누락, Physics 2D 레이어 충돌 매트릭스 확인 |
-| 영웅이 가만히 있음 | `Hero`의 `Weapon` 슬롯이 비어 있음, 적의 `Data` 미연결(HP 0), 적이 `detectRange` 밖 |
-| 적이 0명으로 탐색됨 | `Enemy` 스크립트가 최신 버전이 아님(`OnEnable` 등록 없음), 적 오브젝트 비활성 |
-| 처치 보상이 안 들어옴 | 씬에 `CurrencyManager`가 없음 |
-| 화살이 발사되지 않음 | 무기 SO의 `ProjectilePrefab` 비어 있음, `Weapon.Data` 비어 있음 |
-| 합성 버튼이 계속 비활성 | 같은 무기를 든 영웅이 2명 미만, 무기 SO의 `NextWeapon` 미연결(최종 단계), `Grade` 필드 누락 |
-| 환생 버튼이 계속 비활성 | `RebirthSystem`이 씬에 없음, 경험치 0, 10% 반올림으로 보상이 0 (경험치 10 미만) |
-| 인스펙터 값을 바꿨는데 반영 안 됨 | 이미 씬에 붙은 컴포넌트는 코드 기본값보다 **인스펙터에 저장된 값**이 우선 |
-| `GoldChangedEvent` 중복 정의 컴파일 에러 | `CurrencyManager.cs`와 `GameEvents.cs` 중 한 곳에만 정의 |
-| Unity에서 스크립트를 열 때마다 VS 새 창 | External Tools 설정, Visual Studio Editor 패키지, `.sln` 재생성 |
 
 ## 설계 변경 히스토리
 
